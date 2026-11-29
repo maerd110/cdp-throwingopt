@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cdp.throwingopt.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["ThrowableServiceAccess", "ThrowableServiceMixin", "ThrowableCookMixin"],
+  "client": ["ThrowableInputMixin", "ThrowableSyncMixin", "ThrownModelMixin", "TapMovementMixin", "GunLeftHandMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

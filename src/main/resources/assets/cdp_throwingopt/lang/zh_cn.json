@@ -1,0 +1,5 @@
+{
+  "options.cdp_throwingopt.title": "CDP 投掷设置",
+  "options.cdp_throwingopt.quick_throw": "启用快速投掷",
+  "options.cdp_throwingopt.quick_throw.help": "同时装备两种投掷物时，第二槽用左手快速投出，也可以长按温雷。投掷时开枪需要服务端安装 cdp-throwingopt 1.0.2 或更新版本。"
+}

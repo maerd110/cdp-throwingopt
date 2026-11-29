@@ -1,0 +1,65 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.parchmentmc.librarian.forgegradle' version '1.2.0.7-dev-SNAPSHOT'
+}
+
+group = 'com.cdp.throwingopt'
+version = '1.0.2'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'parchment', version: '2023.09.03-1.20.1'
+}
+
+def coreJar = file(findProperty('codpatternJar') ?: '../build/codpattern-compat/codpattern-0.9.3b.jar')
+if (!coreJar.isFile()) throw new GradleException('Provide the CDP 0.9.3b JAR with -PcodpatternJar=<path>.')
+def tacticalJar = file(findProperty('lrtacticalJar') ?: '../build/visual-test/client/mods/lrtactical-1.20.1-0.3.0.jar')
+if (!tacticalJar.isFile()) throw new GradleException('Provide the LR Tactical 0.3.0 JAR with -PlrtacticalJar=<path>.')
+def taczJar = findProperty('taczJar')?.with { file(it) }
+if (taczJar != null && !taczJar.isFile()) throw new GradleException('The TaCZ JAR given by -PtaczJar was not found.')
+
+repositories {
+    ivy {
+        name = 'localCodPattern'
+        url = coreJar.parentFile.toURI()
+        patternLayout { artifact coreJar.name }
+        metadataSources { artifact() }
+        content { includeVersion 'local.codpattern', 'codpattern', '0.9.3b' }
+    }
+    ivy {
+        name = 'localLrTactical'
+        url = tacticalJar.parentFile.toURI()
+        patternLayout { artifact tacticalJar.name }
+        metadataSources { artifact() }
+        content { includeVersion 'local.lrtactical', 'lrtactical', '0.3.0' }
+    }
+    if (taczJar != null) {
+        ivy {
+            name = 'localTacz'
+            url = taczJar.parentFile.toURI()
+            patternLayout { artifact taczJar.name }
+            metadataSources { artifact() }
+            content { includeVersion 'local.tacz', 'tacz', '1.1.8' }
+        }
+    }
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    implementation fg.deobf('local.codpattern:codpattern:0.9.3b')
+    implementation fg.deobf('local.lrtactical:lrtactical:0.3.0')
+    implementation fg.deobf(taczJar == null
+            ? 'curse.maven:timeless-and-classics-zero-1028108:6654541-sources-6654543'
+            : 'local.tacz:tacz:1.1.8')
+    if (taczJar != null) {
+        compileOnly files(zipTree(taczJar).matching { include 'META-INF/jarjar/simplebedrockmodel-*.jar' }.files)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') {
+    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'cdp-throwingopt.mixins.json')
+    from 'LICENSE.txt'
+    finalizedBy 'reobfJar'
+}

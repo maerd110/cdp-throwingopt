@@ -1,0 +1,5 @@
+{
+  "options.cdp_throwingopt.title": "CDP Throwing",
+  "options.cdp_throwingopt.quick_throw": "Enable Quick Throw",
+  "options.cdp_throwingopt.quick_throw.help": "With two different throwables equipped, use the left hand for slot two. Hold the key to cook. Shooting while throwing requires cdp-throwingopt 1.0.2 or later on the server."
+}
