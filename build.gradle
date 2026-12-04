@@ -4,15 +4,15 @@ plugins {
 }
 
 group = 'com.cdp.throwingopt'
-version = '1.0.2'
+version = '1.0.3'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
     mappings channel: 'parchment', version: '2023.09.03-1.20.1'
 }
 
-def coreJar = file(findProperty('codpatternJar') ?: '../build/codpattern-compat/codpattern-0.9.3b.jar')
-if (!coreJar.isFile()) throw new GradleException('Provide the CDP 0.9.3b JAR with -PcodpatternJar=<path>.')
+def coreJar = file(findProperty('codpatternJar') ?: '../codPattern-main/build/distributions/codpattern-main-0.9.19b/codpattern-0.9.19b.jar')
+if (!coreJar.isFile()) throw new GradleException('Provide the CDP 0.9.19b JAR with -PcodpatternJar=<path>.')
 def tacticalJar = file(findProperty('lrtacticalJar') ?: '../build/visual-test/client/mods/lrtactical-1.20.1-0.3.0.jar')
 if (!tacticalJar.isFile()) throw new GradleException('Provide the LR Tactical 0.3.0 JAR with -PlrtacticalJar=<path>.')
 def taczJar = findProperty('taczJar')?.with { file(it) }
@@ -24,7 +24,7 @@ repositories {
         url = coreJar.parentFile.toURI()
         patternLayout { artifact coreJar.name }
         metadataSources { artifact() }
-        content { includeVersion 'local.codpattern', 'codpattern', '0.9.3b' }
+        content { includeVersion 'local.codpattern', 'codpattern', '0.9.19b' }
     }
     ivy {
         name = 'localLrTactical'
@@ -47,7 +47,7 @@ repositories {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
-    implementation fg.deobf('local.codpattern:codpattern:0.9.3b')
+    implementation fg.deobf('local.codpattern:codpattern:0.9.19b')
     implementation fg.deobf('local.lrtactical:lrtactical:0.3.0')
     implementation fg.deobf(taczJar == null
             ? 'curse.maven:timeless-and-classics-zero-1028108:6654541-sources-6654543'

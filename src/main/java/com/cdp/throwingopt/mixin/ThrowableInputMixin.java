@@ -31,8 +31,10 @@ abstract class ThrowableInputMixin {
     @Redirect(method = "onClientTick", at = @At(value = "INVOKE",
             target = "Lcom/cdp/codpattern/event/client/ThrowableClientInputHandler;handleKeyTransition(Lnet/minecraft/client/player/LocalPlayer;IZZ)V"))
     private static void throwingopt$route(LocalPlayer player, int slot, boolean down, boolean wasDown) {
-        ThrowInput.route(player, slot, down, wasDown, ThrowableInputMixin::shadow$handleKeyTransition,
-                ThrowableInputMixin::shadow$canStartThrowableInput, () -> {
+        // Mixin 0.8.5 remaps direct shadow calls inside the lambda bodies.
+        ThrowInput.route(player, slot, down, wasDown,
+                (localPlayer, index, pressed, wasPressed) -> shadow$handleKeyTransition(localPlayer, index, pressed, wasPressed),
+                localPlayer -> shadow$canStartThrowableInput(localPlayer), () -> {
             syntheticUseHeld = false;
             player.stopUsingItem();
             shadow$rollbackPrediction(player);
